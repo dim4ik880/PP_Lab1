@@ -20,6 +20,10 @@ class Event:
         self.price = price
         self.tickets = []
 
+    def change_date(self, new_date):
+        self.date = new_date
+        print("Дата изменена")
+
 # Класс билета
 class Ticket:
     def __init__(self, event, user):
@@ -71,6 +75,21 @@ class BookingSystem:
             if t.user == user and t.status == "active":
                 print("- " + t.event.title + " (" + t.event.date + ")")
 
+    def find_event(self, title):
+        for e in self.events:
+            if e.title == title:
+                return e
+        return None
+
+    def cancel_ticket(self, user, event_index):
+        target_event = self.events[event_index]
+        for t in self.tickets:
+            if t.user == user and t.event == target_event and t.status == "active":
+                t.status = "cancelled"
+                print("Билет отменен.")
+                return
+        print("Билет не найден.")
+
 
 
 # Консольное меню
@@ -118,6 +137,28 @@ while True:
             system.show_user_tickets(current_user)
         else:
             print("Нужно войти")
+
+    elif command == "5":
+        if current_user == None:
+            print("Сначала нужно войти")
+        else:
+            try:
+                idx = int(input("Введите номер события для отмены билета: "))
+                system.cancel_ticket(current_user, idx)
+            except:
+                print("Ошибка ввода")
+
+    elif command == "6":
+        # Изменение даты
+        try:
+            idx = int(input("Номер события: "))
+            if idx >= 0 and idx < len(system.events):
+                new_date = input("Новая дата: ")
+                system.events[idx].change_date(new_date)
+            else:
+                print("Нет такого события")
+        except:
+            print("Ошибка")
 
     elif command == "0":
         break
