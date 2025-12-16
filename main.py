@@ -70,3 +70,54 @@ class BookingSystem:
         for t in self.tickets:
             if t.user == user and t.status == "active":
                 print("- " + t.event.title + " (" + t.event.date + ")")
+
+
+
+# Консольное меню
+
+system = BookingSystem()
+# Тестовые данные
+v1 = system.add_venue("DK Gorizont", "Lenina 1", 50)
+system.add_event("Novogodniy Concert", "31.12.2025", v1, 1000)
+
+current_user = None
+
+while True:
+    print("\n1. Войти / Регистрация")
+    print("2. Показать афишу")
+    print("3. Купить билет")
+    print("4. Мои билеты")
+    print("0. Выход")
+
+    command = input("Введите номер команды: ")
+
+    if command == "1":
+        name = input("Имя: ")
+        email = input("Email: ")
+        current_user = system.add_user(name, email)
+        print("Вы зарегистрированы.")
+
+    elif command == "2":
+        i = 0
+        for e in system.events:
+            print(str(i) + ". " + e.title + " | " + e.date + " | " + str(e.price))
+            i = i + 1
+
+    elif command == "3":
+        if current_user:
+            try:
+                idx = int(input("Введите номер события: "))
+                system.buy_ticket(current_user, system.events[idx])
+            except:
+                print("Ошибка")
+        else:
+            print("Нужно войти")
+
+    elif command == "4":
+        if current_user:
+            system.show_user_tickets(current_user)
+        else:
+            print("Нужно войти")
+
+    elif command == "0":
+        break
